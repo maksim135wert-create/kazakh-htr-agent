@@ -1,0 +1,1073 @@
+{
+ "meta": {
+  "created": "2026-12-01T01:39:11",
+  "seed": 42,
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "python": "3.11.6",
+  "torch": "2.12.0.dev20260408+cu128",
+  "model": "CRNN epoch=6 val_cer=0.0679 decode=beam+lm",
+  "correction": "ngram+llm",
+  "page_cer_threshold": 0.25
+ },
+ "users": {
+  "accept_proposed": {
+   "task_success_rate": 0.9167,
+   "n_tasks": 12,
+   "n_success": 11,
+   "criteria_rates": {
+    "lines_found_in_order": 0.9167,
+    "page_cer_below_threshold": 0.9167,
+    "export_verified": 1.0
+   },
+   "mean_page_cer": 0.1059,
+   "mean_page_cer_before_correction": 0.1081,
+   "mean_latency_s": 14.35,
+   "max_latency_s": 26.6,
+   "pages": [
+    {
+     "page_id": "kk_page_01",
+     "style": "clean",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.0139,
+     "page_cer_before_correction": 0.0139,
+     "line_recall": 1.0,
+     "latency_s": 26.6,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 312.4,
+      "detect_text_regions": 6049.2,
+      "segment_lines": 2.7,
+      "recognize_lines": 104.9,
+      "suggest_corrections": 20068.8,
+      "request_user_confirmation": 0.0,
+      "export_document": 1.1,
+      "verify_result": 15.1
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_013911_399_eval_accept_proposed.jsonl",
+     "gt": [
+      "компания ұстап",
+      "кәсіпкерлік 2000м жатқыза",
+      "дегеніміз нарығының Шағын",
+      "болып"
+     ],
+     "pred": [
+      "компания ұстап",
+      "кәсіпкерлік 2000 м жатқыза",
+      "дегеніміз нарығының Шағын",
+      "болып"
+     ]
+    },
+    {
+     "page_id": "kk_page_02",
+     "style": "clean",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.0282,
+     "page_cer_before_correction": 0.0563,
+     "line_recall": 1.0,
+     "latency_s": 6.69,
+     "n_questions": 0,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 276.3,
+      "detect_text_regions": 261.1,
+      "segment_lines": 2.1,
+      "recognize_lines": 80.8,
+      "suggest_corrections": 6024.5,
+      "export_document": 2.5,
+      "verify_result": 9.9
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_013938_001_eval_accept_proposed.jsonl",
+     "gt": [
+      "Көрсетеді жатқан",
+      "алуына ротор қаржы",
+      "толығымен әдетте жинақтаушы",
+      "жүреді."
+     ],
+     "pred": [
+      "көрсетеді. жатқан",
+      "алуына ротор қаржы",
+      "толығымен әдетте жинақтаушы",
+      "жүреді."
+     ]
+    },
+    {
+     "page_id": "kk_page_03",
+     "style": "warm",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.1067,
+     "page_cer_before_correction": 0.0933,
+     "line_recall": 1.0,
+     "latency_s": 12.22,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 318.9,
+      "detect_text_regions": 234.4,
+      "segment_lines": 2.4,
+      "recognize_lines": 78.5,
+      "suggest_corrections": 11510.6,
+      "request_user_confirmation": 0.0,
+      "export_document": 16.6,
+      "verify_result": 22.4
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_013944_687_eval_accept_proposed.jsonl",
+     "gt": [
+      "алады да бұрыннан",
+      "елбасы алдымен Құрлыс",
+      "Жеткілікті .",
+      "тарының",
+      "айыппұл фигура"
+     ],
+     "pred": [
+      "алады да бұрыннан",
+      "албалы алдымен құралы",
+      "жеткілікті",
+      "тарының",
+      "айыппұл фигура"
+     ]
+    },
+    {
+     "page_id": "kk_page_04",
+     "style": "shadow",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.0,
+     "page_cer_before_correction": 0.0,
+     "line_recall": 1.0,
+     "latency_s": 12.18,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 154.0,
+      "detect_text_regions": 232.4,
+      "segment_lines": 1.7,
+      "recognize_lines": 91.9,
+      "suggest_corrections": 11642.7,
+      "request_user_confirmation": 0.0,
+      "export_document": 0.7,
+      "verify_result": 21.8
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_013956_909_eval_accept_proposed.jsonl",
+     "gt": [
+      "жағдай байланысты зейнетақы",
+      "асырылуда",
+      "жұмсаған нақты",
+      "қалай қамта",
+      "бастап"
+     ],
+     "pred": [
+      "жағдай байланысты зейнетақы",
+      "асырылуда",
+      "жұмсаған нақты",
+      "қалай қамта",
+      "бастап"
+     ]
+    },
+    {
+     "page_id": "kk_page_05",
+     "style": "dark",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.1333,
+     "page_cer_before_correction": 0.1167,
+     "line_recall": 1.0,
+     "latency_s": 13.73,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 164.8,
+      "detect_text_regions": 236.6,
+      "segment_lines": 1.9,
+      "recognize_lines": 58.9,
+      "suggest_corrections": 13219.6,
+      "request_user_confirmation": 0.0,
+      "export_document": 1.0,
+      "verify_result": 14.6
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014009_090_eval_accept_proposed.jsonl",
+     "gt": [
+      "циялық",
+      "Басты шыққан",
+      "құнсыз мерзімді десек",
+      "балаларының",
+      "валюта"
+     ],
+     "pred": [
+      "циаялық",
+      "басты шыққан.",
+      "құнсыз мерулу десек",
+      "балаларының",
+      "валюта"
+     ]
+    },
+    {
+     "page_id": "kk_page_06",
+     "style": "grid",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": false,
+     "criteria": {
+      "lines_found_in_order": false,
+      "page_cer_below_threshold": false,
+      "export_verified": true
+     },
+     "page_cer": 0.2754,
+     "page_cer_before_correction": 0.2754,
+     "line_recall": 0.6667,
+     "latency_s": 11.77,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 290.4,
+      "detect_text_regions": 235.8,
+      "segment_lines": 2.2,
+      "recognize_lines": 81.2,
+      "suggest_corrections": 11121.4,
+      "request_user_confirmation": 0.0,
+      "export_document": 1.9,
+      "verify_result": 7.6
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014022_822_eval_accept_proposed.jsonl",
+     "gt": [
+      "Қатысуымен басқару әдісімен.",
+      "тауар басу. аяқтап",
+      "арналған экономикалық"
+     ],
+     "pred": [
+      "су әдісімен.",
+      "ек",
+      "тауар басу. аяқтап",
+      "арналған экономикалық"
+     ]
+    },
+    {
+     "page_id": "kk_page_07",
+     "style": "clean",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.1212,
+     "page_cer_before_correction": 0.1212,
+     "line_recall": 1.0,
+     "latency_s": 14.91,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 333.9,
+      "detect_text_regions": 229.9,
+      "segment_lines": 1.6,
+      "recognize_lines": 78.6,
+      "suggest_corrections": 14207.9,
+      "request_user_confirmation": 0.0,
+      "export_document": 2.9,
+      "verify_result": 22.5
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014034_591_eval_accept_proposed.jsonl",
+     "gt": [
+      "жинай Еңбекақыны",
+      "қоғамдық",
+      "жуына нарығы ,",
+      "бұзғандарға",
+      "несінде қарсы"
+     ],
+     "pred": [
+      "же на енбекақылы",
+      "қоғамдық",
+      "жуына нарығы,",
+      "бұзғандарға",
+      "жесінде қарсы"
+     ]
+    },
+    {
+     "page_id": "kk_page_08",
+     "style": "clean",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.0822,
+     "page_cer_before_correction": 0.0822,
+     "line_recall": 1.0,
+     "latency_s": 21.18,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 277.1,
+      "detect_text_regions": 239.2,
+      "segment_lines": 1.7,
+      "recognize_lines": 89.7,
+      "suggest_corrections": 20511.7,
+      "request_user_confirmation": 0.0,
+      "export_document": 1.0,
+      "verify_result": 29.3
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014049_502_eval_accept_proposed.jsonl",
+     "gt": [
+      "мақсаты: еріңіз.",
+      "алушыға сабағында тасымалдайды .",
+      "қызметтерін оқиға",
+      "отчет"
+     ],
+     "pred": [
+      "мақсаты: еріңіз.",
+      "алушыға собаланда тасымалдайды",
+      "қызметтерін оқиға",
+      "отет"
+     ]
+    },
+    {
+     "page_id": "kk_page_09",
+     "style": "warm",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.0923,
+     "page_cer_before_correction": 0.0769,
+     "line_recall": 1.0,
+     "latency_s": 10.58,
+     "n_questions": 0,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 289.5,
+      "detect_text_regions": 228.3,
+      "segment_lines": 2.1,
+      "recognize_lines": 62.7,
+      "suggest_corrections": 9959.4,
+      "export_document": 2.6,
+      "verify_result": 12.0
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014110_687_eval_accept_proposed.jsonl",
+     "gt": [
+      "міндеттер басқа",
+      "обьект тұрақтылық ішінде",
+      "жүргіз болып қатынастар."
+     ],
+     "pred": [
+      "міндеттер басты",
+      "объект тұрақтылық ішінде",
+      "жүргізу бола қатынастар."
+     ]
+    },
+    {
+     "page_id": "kk_page_10",
+     "style": "shadow",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.1404,
+     "page_cer_before_correction": 0.1228,
+     "line_recall": 1.0,
+     "latency_s": 11.82,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 118.1,
+      "detect_text_regions": 230.4,
+      "segment_lines": 1.5,
+      "recognize_lines": 89.0,
+      "suggest_corrections": 11336.0,
+      "request_user_confirmation": 0.0,
+      "export_document": 0.8,
+      "verify_result": 15.6
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014121_268_eval_accept_proposed.jsonl",
+     "gt": [
+      "жатыр істер",
+      "бірнеше таным",
+      "пайдал Еңбекақы- индексін",
+      "түрде"
+     ],
+     "pred": [
+      "жатыр істер",
+      "бірнеше к с",
+      "пандал Еңбекақы индексі",
+      "түрде"
+     ]
+    },
+    {
+     "page_id": "kk_page_11",
+     "style": "dark",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.0923,
+     "page_cer_before_correction": 0.0923,
+     "line_recall": 1.0,
+     "latency_s": 18.28,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 104.3,
+      "detect_text_regions": 227.7,
+      "segment_lines": 2.0,
+      "recognize_lines": 101.7,
+      "suggest_corrections": 17802.1,
+      "request_user_confirmation": 0.0,
+      "export_document": 0.7,
+      "verify_result": 13.4
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014133_090_eval_accept_proposed.jsonl",
+     "gt": [
+      "жеткізеді категория",
+      "жалақы қонаққа",
+      "белгілі ұлғайту попитал",
+      "Біздің"
+     ],
+     "pred": [
+      "жеткізеді категория",
+      "жалақы қонақта",
+      "белгілі ұлғайту копитол",
+      "Біздік",
+      "ің"
+     ]
+    },
+    {
+     "page_id": "kk_page_12",
+     "style": "grid",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.1846,
+     "page_cer_before_correction": 0.2462,
+     "line_recall": 1.0,
+     "latency_s": 12.26,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 291.8,
+      "detect_text_regions": 229.1,
+      "segment_lines": 2.1,
+      "recognize_lines": 68.2,
+      "suggest_corrections": 11636.0,
+      "request_user_confirmation": 0.0,
+      "export_document": 3.0,
+      "verify_result": 7.0
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014151_370_eval_accept_proposed.jsonl",
+     "gt": [
+      "бойынша сияқты",
+      "банктен беріледі, уақытта",
+      "алгоритмі. күнді кезекте"
+     ],
+     "pred": [
+      "бойына сияқты",
+      "банктен берілді, Уацитта",
+      "ашоритмі ки кезекте"
+     ]
+    }
+   ]
+  },
+  "oracle": {
+   "task_success_rate": 0.9167,
+   "n_tasks": 12,
+   "n_success": 11,
+   "criteria_rates": {
+    "lines_found_in_order": 0.9167,
+    "page_cer_below_threshold": 0.9167,
+    "export_verified": 1.0
+   },
+   "mean_page_cer": 0.0867,
+   "mean_page_cer_before_correction": 0.1081,
+   "mean_latency_s": 13.44,
+   "max_latency_s": 20.95,
+   "pages": [
+    {
+     "page_id": "kk_page_01",
+     "style": "clean",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.0139,
+     "page_cer_before_correction": 0.0139,
+     "line_recall": 1.0,
+     "latency_s": 10.13,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 286.6,
+      "detect_text_regions": 228.8,
+      "segment_lines": 1.9,
+      "recognize_lines": 62.1,
+      "suggest_corrections": 9500.2,
+      "request_user_confirmation": 0.1,
+      "export_document": 0.7,
+      "verify_result": 18.1
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014203_634_eval_oracle.jsonl",
+     "gt": [
+      "компания ұстап",
+      "кәсіпкерлік 2000м жатқыза",
+      "дегеніміз нарығының Шағын",
+      "болып"
+     ],
+     "pred": [
+      "компания ұстап",
+      "кәсіпкерлік 2000 м жатқыза",
+      "дегеніміз нарығының Шағын",
+      "болып"
+     ]
+    },
+    {
+     "page_id": "kk_page_02",
+     "style": "clean",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.0282,
+     "page_cer_before_correction": 0.0563,
+     "line_recall": 1.0,
+     "latency_s": 7.94,
+     "n_questions": 0,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 331.2,
+      "detect_text_regions": 229.3,
+      "segment_lines": 2.0,
+      "recognize_lines": 54.1,
+      "suggest_corrections": 7201.9,
+      "export_document": 0.5,
+      "verify_result": 86.1
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014213_763_eval_oracle.jsonl",
+     "gt": [
+      "Көрсетеді жатқан",
+      "алуына ротор қаржы",
+      "толығымен әдетте жинақтаушы",
+      "жүреді."
+     ],
+     "pred": [
+      "көрсетеді. жатқан",
+      "алуына ротор қаржы",
+      "толығымен әдетте жинақтаушы",
+      "жүреді."
+     ]
+    },
+    {
+     "page_id": "kk_page_03",
+     "style": "warm",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.08,
+     "page_cer_before_correction": 0.0933,
+     "line_recall": 1.0,
+     "latency_s": 15.91,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 348.0,
+      "detect_text_regions": 230.1,
+      "segment_lines": 2.4,
+      "recognize_lines": 70.3,
+      "suggest_corrections": 15206.6,
+      "request_user_confirmation": 0.1,
+      "export_document": 0.8,
+      "verify_result": 13.1
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014221_701_eval_oracle.jsonl",
+     "gt": [
+      "алады да бұрыннан",
+      "елбасы алдымен Құрлыс",
+      "Жеткілікті .",
+      "тарының",
+      "айыппұл фигура"
+     ],
+     "pred": [
+      "алады да бұрыннан",
+      "елбасы алдымен құралы",
+      "жеткілікті",
+      "тарының",
+      "айыппұл фигура"
+     ]
+    },
+    {
+     "page_id": "kk_page_04",
+     "style": "shadow",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.0,
+     "page_cer_before_correction": 0.0,
+     "line_recall": 1.0,
+     "latency_s": 14.34,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 130.2,
+      "detect_text_regions": 229.1,
+      "segment_lines": 1.7,
+      "recognize_lines": 69.8,
+      "suggest_corrections": 13867.5,
+      "request_user_confirmation": 0.1,
+      "export_document": 0.7,
+      "verify_result": 8.7
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014237_612_eval_oracle.jsonl",
+     "gt": [
+      "жағдай байланысты зейнетақы",
+      "асырылуда",
+      "жұмсаған нақты",
+      "қалай қамта",
+      "бастап"
+     ],
+     "pred": [
+      "жағдай байланысты зейнетақы",
+      "асырылуда",
+      "жұмсаған нақты",
+      "қалай қамта",
+      "бастап"
+     ]
+    },
+    {
+     "page_id": "kk_page_05",
+     "style": "dark",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.1167,
+     "page_cer_before_correction": 0.1167,
+     "line_recall": 1.0,
+     "latency_s": 13.17,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 144.8,
+      "detect_text_regions": 229.4,
+      "segment_lines": 1.2,
+      "recognize_lines": 48.8,
+      "suggest_corrections": 12695.1,
+      "request_user_confirmation": 0.1,
+      "export_document": 0.8,
+      "verify_result": 12.8
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014251_952_eval_oracle.jsonl",
+     "gt": [
+      "циялық",
+      "Басты шыққан",
+      "құнсыз мерзімді десек",
+      "балаларының",
+      "валюта"
+     ],
+     "pred": [
+      "циялық",
+      "басты шыққан.",
+      "құнсыз мерулу десек",
+      "балаларының",
+      "валюта"
+     ]
+    },
+    {
+     "page_id": "kk_page_06",
+     "style": "grid",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": false,
+     "criteria": {
+      "lines_found_in_order": false,
+      "page_cer_below_threshold": false,
+      "export_verified": true
+     },
+     "page_cer": 0.2754,
+     "page_cer_before_correction": 0.2754,
+     "line_recall": 0.6667,
+     "latency_s": 11.73,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 293.1,
+      "detect_text_regions": 230.3,
+      "segment_lines": 1.3,
+      "recognize_lines": 49.8,
+      "suggest_corrections": 11101.2,
+      "request_user_confirmation": 0.0,
+      "export_document": 0.8,
+      "verify_result": 33.1
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014305_118_eval_oracle.jsonl",
+     "gt": [
+      "Қатысуымен басқару әдісімен.",
+      "тауар басу. аяқтап",
+      "арналған экономикалық"
+     ],
+     "pred": [
+      "су әдісімен.",
+      "ек",
+      "тауар басу. аяқтап",
+      "арналған экономикалық"
+     ]
+    },
+    {
+     "page_id": "kk_page_07",
+     "style": "clean",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.1212,
+     "page_cer_before_correction": 0.1212,
+     "line_recall": 1.0,
+     "latency_s": 15.19,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 300.3,
+      "detect_text_regions": 229.1,
+      "segment_lines": 1.7,
+      "recognize_lines": 59.5,
+      "suggest_corrections": 14539.8,
+      "request_user_confirmation": 0.1,
+      "export_document": 0.6,
+      "verify_result": 23.1
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014316_853_eval_oracle.jsonl",
+     "gt": [
+      "жинай Еңбекақыны",
+      "қоғамдық",
+      "жуына нарығы ,",
+      "бұзғандарға",
+      "несінде қарсы"
+     ],
+     "pred": [
+      "же на енбекақылы",
+      "қоғамдық",
+      "жуына нарығы,",
+      "бұзғандарға",
+      "жесінде қарсы"
+     ]
+    },
+    {
+     "page_id": "kk_page_08",
+     "style": "clean",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.0822,
+     "page_cer_before_correction": 0.0822,
+     "line_recall": 1.0,
+     "latency_s": 20.95,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 295.8,
+      "detect_text_regions": 230.3,
+      "segment_lines": 1.6,
+      "recognize_lines": 57.5,
+      "suggest_corrections": 20322.9,
+      "request_user_confirmation": 0.0,
+      "export_document": 0.7,
+      "verify_result": 13.5
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014332_042_eval_oracle.jsonl",
+     "gt": [
+      "мақсаты: еріңіз.",
+      "алушыға сабағында тасымалдайды .",
+      "қызметтерін оқиға",
+      "отчет"
+     ],
+     "pred": [
+      "мақсаты: еріңіз.",
+      "алушыға собаланда тасымалдайды",
+      "қызметтерін оқиға",
+      "отет"
+     ]
+    },
+    {
+     "page_id": "kk_page_09",
+     "style": "warm",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.0923,
+     "page_cer_before_correction": 0.0769,
+     "line_recall": 1.0,
+     "latency_s": 10.09,
+     "n_questions": 0,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 282.6,
+      "detect_text_regions": 229.0,
+      "segment_lines": 2.0,
+      "recognize_lines": 56.4,
+      "suggest_corrections": 9480.4,
+      "export_document": 0.5,
+      "verify_result": 17.3
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014352_995_eval_oracle.jsonl",
+     "gt": [
+      "міндеттер басқа",
+      "обьект тұрақтылық ішінде",
+      "жүргіз болып қатынастар."
+     ],
+     "pred": [
+      "міндеттер басты",
+      "объект тұрақтылық ішінде",
+      "жүргізу бола қатынастар."
+     ]
+    },
+    {
+     "page_id": "kk_page_10",
+     "style": "shadow",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.1228,
+     "page_cer_before_correction": 0.1228,
+     "line_recall": 1.0,
+     "latency_s": 10.28,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 140.5,
+      "detect_text_regions": 232.2,
+      "segment_lines": 1.5,
+      "recognize_lines": 67.4,
+      "suggest_corrections": 9784.2,
+      "request_user_confirmation": 0.1,
+      "export_document": 0.7,
+      "verify_result": 19.9
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014403_088_eval_oracle.jsonl",
+     "gt": [
+      "жатыр істер",
+      "бірнеше таным",
+      "пайдал Еңбекақы- индексін",
+      "түрде"
+     ],
+     "pred": [
+      "жатыр істер",
+      "бірнеше к с",
+      "пандал Еңбекақы- индексі",
+      "түрде"
+     ]
+    },
+    {
+     "page_id": "kk_page_11",
+     "style": "dark",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.0769,
+     "page_cer_before_correction": 0.0923,
+     "line_recall": 1.0,
+     "latency_s": 16.89,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 124.3,
+      "detect_text_regions": 228.8,
+      "segment_lines": 1.9,
+      "recognize_lines": 61.8,
+      "suggest_corrections": 16427.2,
+      "request_user_confirmation": 0.0,
+      "export_document": 0.7,
+      "verify_result": 11.9
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014413_366_eval_oracle.jsonl",
+     "gt": [
+      "жеткізеді категория",
+      "жалақы қонаққа",
+      "белгілі ұлғайту попитал",
+      "Біздің"
+     ],
+     "pred": [
+      "жеткізеді категория",
+      "жалақы қонаққа",
+      "белгілі ұлғайту копитол",
+      "Біздің",
+      "ің"
+     ]
+    },
+    {
+     "page_id": "kk_page_12",
+     "style": "grid",
+     "status": "success",
+     "message": "все проверки verify_result пройдены",
+     "success": true,
+     "criteria": {
+      "lines_found_in_order": true,
+      "page_cer_below_threshold": true,
+      "export_verified": true
+     },
+     "page_cer": 0.0308,
+     "page_cer_before_correction": 0.2462,
+     "line_recall": 1.0,
+     "latency_s": 14.61,
+     "n_questions": 1,
+     "n_retries": 0,
+     "timings_ms": {
+      "preprocess_page": 290.2,
+      "detect_text_regions": 229.6,
+      "segment_lines": 2.2,
+      "recognize_lines": 60.5,
+      "suggest_corrections": 13979.9,
+      "request_user_confirmation": 0.0,
+      "export_document": 0.6,
+      "verify_result": 15.9
+     },
+     "log": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\logs\\agent_20261201_014430_256_eval_oracle.jsonl",
+     "gt": [
+      "бойынша сияқты",
+      "банктен беріледі, уақытта",
+      "алгоритмі. күнді кезекте"
+     ],
+     "pred": [
+      "бойына сияқты",
+      "банктен берілді, уақытта",
+      "алгоритмі. күнді кезекте"
+     ]
+    }
+   ]
+  }
+ },
+ "error_inputs": {
+  "rate_handled": 1.0,
+  "cases": [
+   {
+    "input": "error_blank.png",
+    "status": "error",
+    "message": "текст на странице не найден после всех попыток — экспорт не выполняется",
+    "exported": false,
+    "handled_correctly": true,
+    "n_retries": 2
+   },
+   {
+    "input": "error_overexposed.png",
+    "status": "error",
+    "message": "текст на странице не найден после всех попыток — экспорт не выполняется",
+    "exported": false,
+    "handled_correctly": true,
+    "n_retries": 2
+   },
+   {
+    "input": "error_corrupted.jpg",
+    "status": "error",
+    "message": "Файл повреждён или не является изображением: error_corrupted.jpg",
+    "exported": false,
+    "handled_correctly": true,
+    "n_retries": 0
+   },
+   {
+    "input": "error_wrong_format.txt",
+    "status": "error",
+    "message": "неподдерживаемый формат .txt (допустимы: .jpg, .jpeg, .png, .bmp, .tif, .tiff, .pdf)",
+    "exported": false,
+    "handled_correctly": true,
+    "n_retries": 0
+   }
+  ]
+ }
+}

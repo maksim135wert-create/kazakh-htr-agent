@@ -1,0 +1,53 @@
+@startuml use_case
+title Рис. 1. Диаграмма вариантов использования системы оцифровки рукописных документов
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #F5F8FF
+  BorderColor #3A5A99
+}
+
+actor "Пользователь" as User
+actor "Исследователь" as Researcher
+actor "Qwen3\n(LLM-сервис)" as LLM <<внешняя система>>
+
+rectangle "Система распознавания и оцифровки рукописных документов (DocumentAgent)" {
+  usecase "Загрузить страницу\n(JPG / PNG / PDF)" as UC1
+  usecase "Распознать текст" as UC2
+  usecase "Предобработать страницу\n(Саувола, deskew)" as UC2a
+  usecase "Найти и упорядочить строки\n(DBNet, сегментация)" as UC2b
+  usecase "Получить предложения\nисправлений" as UC3
+  usecase "Просмотреть исходную\nи исправленную версии" as UC4
+  usecase "Подтвердить сомнительные\nфрагменты" as UC5
+  usecase "Экспортировать документ\n(TXT / DOCX / JSON)" as UC6
+  usecase "Проверить результат\n(verify_result)" as UC6a
+  usecase "Просмотреть журнал агента" as UC7
+  usecase "Выбрать модель и параметры\n(CRNN / TrOCR, порог)" as UC8
+  usecase "Просмотреть метрики\nэксперимента" as UC9
+}
+
+User --> UC1
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC7
+User --> UC8
+Researcher --> UC9
+Researcher --> UC7
+Researcher --> UC8
+
+UC1 ..> UC2 : <<include>>
+UC2 ..> UC2a : <<include>>
+UC2 ..> UC2b : <<include>>
+UC2 ..> UC3 : <<include>>
+UC5 ..> UC3 : <<extend>>\n[есть сомнительные слова]
+UC6 ..> UC6a : <<include>>
+UC3 -- LLM
+
+note right of UC5
+  Сомнительные: уверенность < порога,
+  числа, имена, расхождение
+  n-грамм и Qwen3
+end note
+@enduml

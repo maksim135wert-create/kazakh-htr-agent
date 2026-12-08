@@ -1,0 +1,10 @@
+{
+  "name": "clarification",
+  "description": "Страница с числом (2000м) и именем собственным (Шағын) → агент помечает сомнительные слова и спрашивает пользователя → пользователь выбирает вариант или вводит правильный → агент спрашивает формат (не указан) → пользователь выбирает json → экспорт → проверка.",
+  "input": "data/processed/pages_kk/kk_page_01.png",
+  "page_gt": "kk_page_01",
+  "export_format": null,
+  "user": "oracle",
+  "format_answer": "json",
+  "expected_status": "success"
+}

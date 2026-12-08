@@ -1,0 +1,9 @@
+{
+  "name": "success",
+  "description": "Чёткая страница → распознавание → исправления → экспорт DOCX → verify_result пройден. Формат задан заранее; если агент всё же спросит о сомнительных словах, пользователь принимает предложенные варианты.",
+  "input": "data/processed/pages_kk/kk_page_08.png",
+  "page_gt": "kk_page_08",
+  "export_format": "docx",
+  "user": "accept_proposed",
+  "expected_status": "success"
+}

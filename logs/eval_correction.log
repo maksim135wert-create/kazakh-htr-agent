@@ -1,0 +1,6 @@
+none       CER 0.0430 WER 0.2596 правок 0 исправлено 0 новых ошибок 0 (0.0 с)
+ngram      CER 0.0444 WER 0.2692 правок 8 исправлено 2 новых ошибок 3 (0.86 с)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+llm        CER 0.0430 WER 0.2596 правок 0 исправлено 0 новых ошибок 0 (138.41 с)
+ngram+llm  CER 0.0458 WER 0.2692 правок 12 исправлено 2 новых ошибок 3 (183.45 с)
+-> C:\Users\prost\OneDrive\Desktop\Модели и методы ИС\kazakh-htr-agent\results\correction.json

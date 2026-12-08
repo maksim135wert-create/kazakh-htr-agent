@@ -1,0 +1,150 @@
+{
+ "base": "crnn_beam_lm",
+ "n_errors": 11,
+ "n_types": 7,
+ "types": [
+  "case",
+  "char_drop",
+  "correction",
+  "kazakh_letter",
+  "other",
+  "punctuation",
+  "segmentation"
+ ],
+ "type_counts_on_test": {
+  "other": 10,
+  "char_drop": 1,
+  "punctuation": 5,
+  "case": 5,
+  "kazakh_letter": 1
+ },
+ "errors": [
+  {
+   "id": "ocrbench_hw_050",
+   "type": "other",
+   "stage": "распознавание",
+   "expected": "дегеніміз",
+   "actual": "депеніміз",
+   "cer": 0.111,
+   "confidence": 0.975,
+   "detail": null,
+   "image": "results/figures/errors/ocrbench_hw_050.png",
+   "cause": "сложный/нестандартный почерк, нехарактерный для обучающих данных"
+  },
+  {
+   "id": "ocrbench_hw_022",
+   "type": "other",
+   "stage": "распознавание",
+   "expected": "несінде",
+   "actual": "жесінде",
+   "cer": 0.143,
+   "confidence": 0.9893,
+   "detail": null,
+   "image": "results/figures/errors/ocrbench_hw_022.png",
+   "cause": "сложный/нестандартный почерк, нехарактерный для обучающих данных"
+  },
+  {
+   "id": "ocrbench_hw_003",
+   "type": "char_drop",
+   "stage": "распознавание",
+   "expected": "алгоритмі.",
+   "actual": "аморитмі",
+   "cer": 0.3,
+   "confidence": 0.6864,
+   "detail": null,
+   "image": "results/figures/errors/ocrbench_hw_003.png",
+   "cause": "слитное письмо: соседние буквы сливаются в штрих, CTC пропускает или дублирует символ"
+  },
+  {
+   "id": "ocrbench_hw_082",
+   "type": "punctuation",
+   "stage": "распознавание",
+   "expected": "тасымалдайды .",
+   "actual": "тасымалдайды.",
+   "cer": 0.071,
+   "confidence": 0.9755,
+   "detail": null,
+   "image": "results/figures/errors/ocrbench_hw_082.png",
+   "cause": "расхождение только в пунктуации/пробеле перед знаком: в разметке OCRBench точка иногда отделена пробелом, модель точку не видит или пишет слитно"
+  },
+  {
+   "id": "ocrbench_hw_008",
+   "type": "punctuation",
+   "stage": "распознавание",
+   "expected": "асырылуда",
+   "actual": "асырылуда.",
+   "cer": 0.111,
+   "confidence": 0.8616,
+   "detail": null,
+   "image": "results/figures/errors/ocrbench_hw_008.png",
+   "cause": "расхождение только в пунктуации/пробеле перед знаком: в разметке OCRBench точка иногда отделена пробелом, модель точку не видит или пишет слитно"
+  },
+  {
+   "id": "ocrbench_hw_018",
+   "type": "case",
+   "stage": "распознавание",
+   "expected": "Қатысуымен",
+   "actual": "қатысуымен",
+   "cer": 0.1,
+   "confidence": 0.8687,
+   "detail": null,
+   "image": "results/figures/errors/ocrbench_hw_018.png",
+   "cause": "заглавная и строчная буква в рукописи различаются только размером"
+  },
+  {
+   "id": "ocrbench_hw_032",
+   "type": "case",
+   "stage": "распознавание",
+   "expected": "Құрлыс",
+   "actual": "құрлыс",
+   "cer": 0.167,
+   "confidence": 0.946,
+   "detail": null,
+   "image": "results/figures/errors/ocrbench_hw_032.png",
+   "cause": "заглавная и строчная буква в рукописи различаются только размером"
+  },
+  {
+   "id": "ocrbench_hw_051",
+   "type": "kazakh_letter",
+   "stage": "распознавание",
+   "expected": "Еңбекақыны",
+   "actual": "Енбекақыны",
+   "cer": 0.1,
+   "confidence": 0.9349,
+   "detail": "ң→н",
+   "image": "results/figures/errors/ocrbench_hw_051.png",
+   "cause": "буква с диакритикой/хвостиком (ң, қ, ұ, ү, ғ) отличается от русской пары одним коротким штрихом; в беглом почерке штрих теряется, и модель выбирает более частую русскую букву"
+  },
+  {
+   "id": "ocrbench_hw_038",
+   "type": "correction",
+   "stage": "коррекция (ngram+llm)",
+   "expected": "жуына",
+   "actual": "жұына",
+   "before_correction": "жуына",
+   "cer": 0.2,
+   "image": "results/figures/errors/ocrbench_hw_038_corr.png",
+   "cause": "коррекция заменила правильное, но редкое слово на более частое похожее слово из словаря/LLM"
+  },
+  {
+   "id": "ocrbench_hw_093",
+   "type": "correction",
+   "stage": "коррекция (ngram+llm)",
+   "expected": "жүргіз",
+   "actual": "жүргізу",
+   "before_correction": "жүргіз",
+   "cer": 0.167,
+   "image": "results/figures/errors/ocrbench_hw_093_corr.png",
+   "cause": "коррекция заменила правильное, но редкое слово на более частое похожее слово из словаря/LLM"
+  },
+  {
+   "id": "kk_page_06",
+   "type": "segmentation",
+   "stage": "детекция/сегментация",
+   "expected": "3 строк: Қатысуымен басқару әдісімен. | тауар басу. аяқтап | арналған экономикалық",
+   "actual": "найдено 4 строк, совпало 2 (IoU ≥ 0.5)",
+   "image": "results/figures/errors/kk_page_06_segmentation.png",
+   "cause": "детектор DBNet не нашёл бледный текст на фоне линовки/клетки или разрезал строку — строка не попала в распознавание"
+  }
+ ]
+}

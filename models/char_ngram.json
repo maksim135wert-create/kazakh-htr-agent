@@ -1,0 +1,12 @@
+{
+ "order": 5,
+ "smoothing": "kneser_ney",
+ "discount": 0.75,
+ "n_lines": 51388,
+ "n_chars": 7770838,
+ "vocab_chars": 75,
+ "vocab_words": 49576,
+ "created": "2026-11-30T22:06:53",
+ "heldout_perplexity": 4.011,
+ "train_time_s": 6.8
+}

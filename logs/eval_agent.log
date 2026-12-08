@@ -1,0 +1,29 @@
+[accept_proposed] kk_page_01: OK  CER 0.014 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 26.6 с
+[accept_proposed] kk_page_02: OK  CER 0.028 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 6.7 с
+[accept_proposed] kk_page_03: OK  CER 0.107 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 12.2 с
+[accept_proposed] kk_page_04: OK  CER 0.000 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 12.2 с
+[accept_proposed] kk_page_05: OK  CER 0.133 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 13.7 с
+[accept_proposed] kk_page_06: FAIL CER 0.275 {'lines_found_in_order': False, 'page_cer_below_threshold': False, 'export_verified': True} 11.8 с
+[accept_proposed] kk_page_07: OK  CER 0.121 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 14.9 с
+[accept_proposed] kk_page_08: OK  CER 0.082 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 21.2 с
+[accept_proposed] kk_page_09: OK  CER 0.092 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 10.6 с
+[accept_proposed] kk_page_10: OK  CER 0.140 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 11.8 с
+[accept_proposed] kk_page_11: OK  CER 0.092 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 18.3 с
+[accept_proposed] kk_page_12: OK  CER 0.185 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 12.3 с
+[oracle] kk_page_01: OK  CER 0.014 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 10.1 с
+[oracle] kk_page_02: OK  CER 0.028 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 7.9 с
+[oracle] kk_page_03: OK  CER 0.080 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 15.9 с
+[oracle] kk_page_04: OK  CER 0.000 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 14.3 с
+[oracle] kk_page_05: OK  CER 0.117 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 13.2 с
+[oracle] kk_page_06: FAIL CER 0.275 {'lines_found_in_order': False, 'page_cer_below_threshold': False, 'export_verified': True} 11.7 с
+[oracle] kk_page_07: OK  CER 0.121 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 15.2 с
+[oracle] kk_page_08: OK  CER 0.082 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 21.0 с
+[oracle] kk_page_09: OK  CER 0.092 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 10.1 с
+[oracle] kk_page_10: OK  CER 0.123 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 10.3 с
+[oracle] kk_page_11: OK  CER 0.077 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 16.9 с
+[oracle] kk_page_12: OK  CER 0.031 {'lines_found_in_order': True, 'page_cer_below_threshold': True, 'export_verified': True} 14.6 с
+[error] error_blank.png: error — текст на странице не найден после всех попыток — экспорт не выполняется
+[error] error_overexposed.png: error — текст на странице не найден после всех попыток — экспорт не выполняется
+[error] error_corrupted.jpg: error — Файл повреждён или не является изображением: error_corrupted.jpg
+[error] error_wrong_format.txt: error — неподдерживаемый формат .txt (допустимы: .jpg, .jpeg, .png, .bmp, .tif, .tiff, .pdf)
+{'accept_proposed': 0.9167, 'oracle': 0.9167} -> C:\Users\prost\OneDrive\Desktop\Модели и методы ИС\kazakh-htr-agent\results\agent_eval.json

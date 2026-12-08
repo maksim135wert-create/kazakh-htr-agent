@@ -1,0 +1,78 @@
+@startuml sequence
+title Рис. 3. Диаграмма последовательности: обработка страницы от загрузки до verify_result
+autonumber
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+actor "Пользователь" as User
+participant "StreamlitApp" as UI
+participant "DocumentAgent" as AG
+participant "ToolRegistry" as REG
+participant "preprocess_page" as T1
+participant "detect_text_regions\n+ segment_lines" as T23
+participant "recognize_lines" as T4
+participant "suggest_corrections" as T5
+participant "request_user_confirmation" as T6
+participant "export_document" as T7
+participant "verify_result" as T8
+participant "AgentLogger" as LOG
+
+User -> UI : загрузить страницу, выбрать модель
+UI -> AG : run(page_path, settings)
+AG -> AG : analyze_input()\nформат, размер, контраст
+AG -> LOG : log(analyze_input, reason)
+
+AG -> REG : call("preprocess_page", {sauvola: auto})
+REG -> T1 : preprocess_page(image)
+T1 --> AG : binary_image, sauvola_used
+AG -> REG : call("detect_text_regions") / call("segment_lines")
+REG -> T23 : DBNet → объединение боксов в строки
+T23 --> AG : lines[line_id, bbox, crop]
+
+alt строки не найдены (ошибка)
+  AG -> LOG : log(segment_lines, status=error)
+  loop retry < max_retries
+    AG -> REG : call("preprocess_page", {sauvola: переключить})
+    REG -> T1 : preprocess_page(image, new_params)
+    T1 --> AG : binary_image
+    AG -> REG : call("segment_lines")
+    REG -> T23 : segment_lines
+    T23 --> AG : lines
+  end
+  opt строк по-прежнему 0
+    AG --> UI : сообщение об ошибке, экспорт не выполняется
+    UI --> User : «Текст на странице не найден»
+  end
+end
+
+AG -> REG : call("recognize_lines", {model: crnn, decode: beam})
+REG -> T4 : CRNN + CTC beam search
+T4 --> AG : hypotheses[text, nbest, confidence]
+AG -> REG : call("suggest_corrections")
+REG -> T5 : NgramLM.suggest + Qwen3
+T5 --> AG : corrections[], doubtful_words[]
+AG -> LOG : log(suggest_corrections, n_changes, n_doubtful)
+
+alt все слова: уверенность ≥ порога
+  AG -> AG : принять исправления
+else есть сомнительные слова (уточнение)
+  AG -> REG : call("request_user_confirmation", doubtful_words)
+  REG -> T6 : показать варианты (n-best, n-граммы, LLM)
+  T6 -> UI : вопрос пользователю
+  UI -> User : «Подтвердите: Нұрсұлтан / Нурсултан / свой вариант»
+  User -> UI : выбор варианта
+  UI --> T6 : ответ
+  T6 --> AG : confirmed_words
+  AG -> LOG : log(request_user_confirmation, answers)
+end
+
+AG -> REG : call("export_document", {format: docx})
+REG -> T7 : export(lines, corrections)
+T7 --> AG : out/page.docx
+AG -> REG : call("verify_result")
+REG -> T8 : проверить файл, порядок строк,\nдолю правок, OOV, уверенность
+T8 --> AG : ok | список нарушений
+AG -> LOG : log(verify_result, status)
+AG --> UI : исходная и исправленная версии, файл, журнал
+UI --> User : результат и ссылка на файл
+@enduml

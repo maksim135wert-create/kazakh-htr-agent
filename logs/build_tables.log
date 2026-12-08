@@ -1,0 +1,4 @@
+  File "C:\Users\prost\OneDrive\Desktop\Модели и методы ИС\kazakh-htr-agent\docs\build_report_tables.py", line 266
+    (ROOT / "models/README.md").write_text("
+                                           ^
+SyntaxError: unterminated string literal (detected at line 266)

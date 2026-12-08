@@ -1,0 +1,36 @@
+device=cuda params=13,221,429 train=69974 val=3000 classes=117
+  epoch 1 step 0/1679 loss 24.900
+  epoch 1 step 200/1679 loss 3.996
+  epoch 1 step 400/1679 loss 3.655
+  epoch 1 step 600/1679 loss 3.349
+  epoch 1 step 800/1679 loss 2.881
+  epoch 1 step 1000/1679 loss 1.626
+  epoch 1 step 1200/1679 loss 0.954
+  epoch 1 step 1400/1679 loss 0.699
+  epoch 1 step 1600/1679 loss 0.620
+epoch 1: train_loss 2.1582 val_loss 0.8032 val_CER 0.2104 val_WER 0.5979 (notebooks 0.3384, synth 0.0349) lr 1.00e-03 656s
+    ref: ?
+    hyp: ?
+    ref: О
+    hyp: 5
+    ref: з
+    hyp: 5
+  ✓ новый лучший чекпойнт crnn_best.pt (val CER 0.2104, sha 08d98b366afd)
+  epoch 2 step 0/1679 loss 1.052
+  epoch 2 step 200/1679 loss 0.483
+  epoch 2 step 400/1679 loss 0.433
+  epoch 2 step 600/1679 loss 0.409
+  epoch 2 step 800/1679 loss 0.359
+  epoch 2 step 1000/1679 loss 0.451
+  epoch 2 step 1200/1679 loss 0.326
+  epoch 2 step 1400/1679 loss 0.298
+  epoch 2 step 1600/1679 loss 0.304
+epoch 2: train_loss 0.3829 val_loss 0.4375 val_CER 0.1175 val_WER 0.412 (notebooks 0.1965, synth 0.0091) lr 1.00e-03 603s
+    ref: ?
+    hyp: ?
+    ref: О
+    hyp: В
+    ref: з
+    hyp: 5
+  ✓ новый лучший чекпойнт crnn_best.pt (val CER 0.1175, sha d658b72b4c91)
+  epoch 3 step 0/1679 loss 0.410

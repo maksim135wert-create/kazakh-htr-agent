@@ -1,0 +1,157 @@
+веса инициализированы из models/crnn_v1_no_kohtd.pt (эпоха 2, val CER 0.1175 на старой валидации)
+device=cuda params=13,221,429 train=178594 val=4000 classes=117
+  epoch 1 step 0/3208 loss 1.907
+  epoch 1 step 200/3208 loss 0.727
+  epoch 1 step 400/3208 loss 0.594
+  epoch 1 step 600/3208 loss 0.556
+  epoch 1 step 800/3208 loss 0.517
+  epoch 1 step 1000/3208 loss 0.483
+  epoch 1 step 1200/3208 loss 0.500
+  epoch 1 step 1400/3208 loss 0.485
+  epoch 1 step 1600/3208 loss 0.487
+  epoch 1 step 1800/3208 loss 0.462
+  epoch 1 step 2000/3208 loss 0.421
+  epoch 1 step 2200/3208 loss 0.389
+  epoch 1 step 2400/3208 loss 0.428
+  epoch 1 step 2600/3208 loss 0.420
+  epoch 1 step 2800/3208 loss 0.411
+  epoch 1 step 3000/3208 loss 0.368
+  epoch 1 step 3200/3208 loss 0.366
+epoch 1: train_loss 0.4759 val_loss 0.3741 val_CER 0.1029 val_WER 0.402 (notebooks 0.1637, synth 0.0086, kohtd 0.1157) lr 1.00e-03 1533s
+    ref: для тетрадь
+    hyp: 3
+    ref: ?
+    hyp: 
+    ref: ?
+    hyp: ?
+  ✓ новый лучший чекпойнт crnn_best.pt (val CER 0.1029, sha d013783ca9e9)
+  epoch 2 step 0/3208 loss 0.474
+  epoch 2 step 200/3208 loss 0.360
+  epoch 2 step 400/3208 loss 0.364
+  epoch 2 step 600/3208 loss 0.376
+  epoch 2 step 800/3208 loss 0.342
+  epoch 2 step 1000/3208 loss 0.342
+  epoch 2 step 1200/3208 loss 0.347
+  epoch 2 step 1400/3208 loss 0.312
+  epoch 2 step 1600/3208 loss 0.351
+  epoch 2 step 1800/3208 loss 0.355
+  epoch 2 step 2000/3208 loss 0.356
+  epoch 2 step 2200/3208 loss 0.367
+  epoch 2 step 2400/3208 loss 0.350
+  epoch 2 step 2600/3208 loss 0.311
+  epoch 2 step 2800/3208 loss 0.318
+  epoch 2 step 3000/3208 loss 0.316
+  epoch 2 step 3200/3208 loss 0.330
+epoch 2: train_loss 0.3437 val_loss 0.3137 val_CER 0.0882 val_WER 0.3536 (notebooks 0.1405, synth 0.0068, kohtd 0.0996) lr 1.00e-03 1441s
+    ref: для тетрадь
+    hyp: 3
+    ref: ?
+    hyp: 
+    ref: ?
+    hyp: ?
+  ✓ новый лучший чекпойнт crnn_best.pt (val CER 0.0882, sha 8b101b00ebba)
+  epoch 3 step 0/3209 loss 0.363
+  epoch 3 step 200/3209 loss 0.286
+  epoch 3 step 400/3209 loss 0.282
+  epoch 3 step 600/3209 loss 0.303
+  epoch 3 step 800/3209 loss 0.297
+  epoch 3 step 1000/3209 loss 0.301
+  epoch 3 step 1200/3209 loss 0.277
+  epoch 3 step 1400/3209 loss 0.331
+  epoch 3 step 1600/3209 loss 0.300
+  epoch 3 step 1800/3209 loss 0.281
+  epoch 3 step 2000/3209 loss 0.331
+  epoch 3 step 2200/3209 loss 0.304
+  epoch 3 step 2400/3209 loss 0.276
+  epoch 3 step 2600/3209 loss 0.284
+  epoch 3 step 2800/3209 loss 0.262
+  epoch 3 step 3000/3209 loss 0.277
+  epoch 3 step 3200/3209 loss 0.282
+epoch 3: train_loss 0.2919 val_loss 0.2964 val_CER 0.0835 val_WER 0.3388 (notebooks 0.1348, synth 0.0057, kohtd 0.0898) lr 1.00e-03 1666s
+    ref: для тетрадь
+    hyp: з
+    ref: ?
+    hyp: 
+    ref: ?
+    hyp: ?
+  ✓ новый лучший чекпойнт crnn_best.pt (val CER 0.0835, sha b5cf97971635)
+  epoch 4 step 0/3208 loss 0.197
+  epoch 4 step 200/3208 loss 0.304
+  epoch 4 step 400/3208 loss 0.273
+  epoch 4 step 600/3208 loss 0.265
+  epoch 4 step 800/3208 loss 0.270
+  epoch 4 step 1000/3208 loss 0.255
+  epoch 4 step 1200/3208 loss 0.258
+  epoch 4 step 1400/3208 loss 0.226
+  epoch 4 step 1600/3208 loss 0.253
+  epoch 4 step 1800/3208 loss 0.263
+  epoch 4 step 2000/3208 loss 0.259
+  epoch 4 step 2200/3208 loss 0.262
+  epoch 4 step 2400/3208 loss 0.234
+  epoch 4 step 2600/3208 loss 0.259
+  epoch 4 step 2800/3208 loss 0.243
+  epoch 4 step 3000/3208 loss 0.260
+  epoch 4 step 3200/3208 loss 0.243
+epoch 4: train_loss 0.2579 val_loss 0.2585 val_CER 0.0723 val_WER 0.3065 (notebooks 0.1177, synth 0.0038, kohtd 0.0771) lr 1.00e-03 1664s
+    ref: для тетрадь
+    hyp: 3
+    ref: ?
+    hyp: 
+    ref: ?
+    hyp: ?
+  ✓ новый лучший чекпойнт crnn_best.pt (val CER 0.0723, sha f3469c9271f2)
+  epoch 5 step 0/3201 loss 0.117
+  epoch 5 step 200/3201 loss 0.231
+  epoch 5 step 400/3201 loss 0.232
+  epoch 5 step 600/3201 loss 0.245
+  epoch 5 step 800/3201 loss 0.240
+  epoch 5 step 1000/3201 loss 0.234
+  epoch 5 step 1200/3201 loss 0.221
+  epoch 5 step 1400/3201 loss 0.252
+  epoch 5 step 1600/3201 loss 0.240
+  epoch 5 step 1800/3201 loss 0.231
+  epoch 5 step 2000/3201 loss 0.237
+  epoch 5 step 2200/3201 loss 0.224
+  epoch 5 step 2400/3201 loss 0.220
+  epoch 5 step 2600/3201 loss 0.218
+  epoch 5 step 2800/3201 loss 0.233
+  epoch 5 step 3000/3201 loss 0.219
+  epoch 5 step 3200/3201 loss 0.254
+epoch 5: train_loss 0.2333 val_loss 0.2501 val_CER 0.0704 val_WER 0.2982 (notebooks 0.1147, synth 0.0038, kohtd 0.0746) lr 1.00e-03 1264s
+    ref: для тетрадь
+    hyp: б
+    ref: ?
+    hyp: ?
+    ref: ?
+    hyp: ?
+  ✓ новый лучший чекпойнт crnn_best.pt (val CER 0.0704, sha bbc8a6d24e5f)
+  epoch 6 step 0/3208 loss 0.213
+  epoch 6 step 200/3208 loss 0.218
+  epoch 6 step 400/3208 loss 0.228
+  epoch 6 step 600/3208 loss 0.207
+  epoch 6 step 800/3208 loss 0.213
+  epoch 6 step 1000/3208 loss 0.213
+  epoch 6 step 1200/3208 loss 0.222
+  epoch 6 step 1400/3208 loss 0.224
+  epoch 6 step 1600/3208 loss 0.219
+  epoch 6 step 1800/3208 loss 0.219
+  epoch 6 step 2000/3208 loss 0.241
+  epoch 6 step 2200/3208 loss 0.202
+  epoch 6 step 2400/3208 loss 0.223
+  epoch 6 step 2600/3208 loss 0.197
+  epoch 6 step 2800/3208 loss 0.215
+  epoch 6 step 3000/3208 loss 0.216
+  epoch 6 step 3200/3208 loss 0.217
+epoch 6: train_loss 0.217 val_loss 0.2382 val_CER 0.0679 val_WER 0.2868 (notebooks 0.1107, synth 0.0028, kohtd 0.0735) lr 1.00e-03 1012s
+    ref: для тетрадь
+    hyp: з
+    ref: ?
+    hyp: ?
+    ref: ?
+    hyp: ?
+  ✓ новый лучший чекпойнт crnn_best.pt (val CER 0.0679, sha 126693344f9e)
+  epoch 7 step 0/3211 loss 0.116
+  epoch 7 step 200/3211 loss 0.196
+  epoch 7 step 400/3211 loss 0.194
+  epoch 7 step 600/3211 loss 0.196
+  epoch 7 step 800/3211 loss 0.191

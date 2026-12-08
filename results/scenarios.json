@@ -1,0 +1,198 @@
+{
+ "created": "2026-12-01T01:45:40",
+ "model": "CRNN epoch=6 val_cer=0.0679 decode=beam+lm",
+ "correction": "ngram+llm",
+ "llm": "transformers:Qwen/Qwen3-1.7B",
+ "passed": 6,
+ "total": 6,
+ "runs": [
+  {
+   "scenario": "success",
+   "input": "data/processed/pages_kk/kk_page_08.png",
+   "status": "success",
+   "message": "все проверки verify_result пройдены",
+   "export_path": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\out\\scenarios\\kk_page_08.docx",
+   "log": "logs\\agent_20261201_014451_567_success.jsonl",
+   "n_steps": 12,
+   "tools_called": [
+    "preprocess_page",
+    "detect_text_regions",
+    "segment_lines",
+    "recognize_lines",
+    "suggest_corrections",
+    "request_user_confirmation",
+    "export_document",
+    "verify_result"
+   ],
+   "n_distinct_tools": 8,
+   "questions": [
+    "doubtful_words"
+   ],
+   "retries": 0,
+   "verification": {
+    "ok": true,
+    "failed": []
+   },
+   "original_text": [
+    "мақсаты: еріңіз.",
+    "алушыға собаланда тасымалдайды",
+    "қызметтерін оқиға",
+    "отет"
+   ],
+   "corrected_text": [
+    "мақсаты: еріңіз.",
+    "алушыға собаланда тасымалдайды",
+    "қызметтерін оқиға",
+    "отет"
+   ],
+   "changes": [],
+   "gt_text": [
+    "мақсаты: еріңіз.",
+    "алушыға сабағында тасымалдайды .",
+    "қызметтерін оқиға",
+    "отчет"
+   ],
+   "expected_status": "success",
+   "passed": true
+  },
+  {
+   "scenario": "clarification",
+   "input": "data/processed/pages_kk/kk_page_01.png",
+   "status": "success",
+   "message": "все проверки verify_result пройдены",
+   "export_path": "C:\\Users\\prost\\OneDrive\\Desktop\\Модели и методы ИС\\kazakh-htr-agent\\out\\scenarios\\kk_page_01.json",
+   "log": "logs\\agent_20261201_014526_734_clarification.jsonl",
+   "n_steps": 13,
+   "tools_called": [
+    "preprocess_page",
+    "detect_text_regions",
+    "segment_lines",
+    "recognize_lines",
+    "suggest_corrections",
+    "request_user_confirmation",
+    "request_user_confirmation",
+    "export_document",
+    "verify_result"
+   ],
+   "n_distinct_tools": 8,
+   "questions": [
+    "doubtful_words",
+    "export_format"
+   ],
+   "retries": 0,
+   "verification": {
+    "ok": true,
+    "failed": []
+   },
+   "original_text": [
+    "компания ұстап",
+    "кәсіпкерлік 2000 м жатқыза",
+    "дегеніміз нарығының Шағын",
+    "болып"
+   ],
+   "corrected_text": [
+    "компания ұстап",
+    "кәсіпкерлік 2000 м жатқыза",
+    "дегеніміз нарығының Шағын",
+    "болып"
+   ],
+   "changes": [],
+   "gt_text": [
+    "компания ұстап",
+    "кәсіпкерлік 2000м жатқыза",
+    "дегеніміз нарығының Шағын",
+    "болып"
+   ],
+   "expected_status": "success",
+   "passed": true
+  },
+  {
+   "scenario": "error_1",
+   "input": "examples/error_blank.png",
+   "status": "error",
+   "message": "текст на странице не найден после всех попыток — экспорт не выполняется",
+   "export_path": null,
+   "log": "logs\\agent_20261201_014537_737_error_1.jsonl",
+   "n_steps": 12,
+   "tools_called": [
+    "preprocess_page",
+    "detect_text_regions",
+    "segment_lines",
+    "preprocess_page",
+    "detect_text_regions",
+    "segment_lines",
+    "preprocess_page",
+    "detect_text_regions",
+    "segment_lines"
+   ],
+   "n_distinct_tools": 3,
+   "questions": [],
+   "retries": 2,
+   "verification": null,
+   "expected_status": "error",
+   "passed": true,
+   "note": "пустая страница: повторы предобработки, затем ошибка"
+  },
+  {
+   "scenario": "error_2",
+   "input": "examples/error_overexposed.png",
+   "status": "error",
+   "message": "текст на странице не найден после всех попыток — экспорт не выполняется",
+   "export_path": null,
+   "log": "logs\\agent_20261201_014539_056_error_2.jsonl",
+   "n_steps": 12,
+   "tools_called": [
+    "preprocess_page",
+    "detect_text_regions",
+    "segment_lines",
+    "preprocess_page",
+    "detect_text_regions",
+    "segment_lines",
+    "preprocess_page",
+    "detect_text_regions",
+    "segment_lines"
+   ],
+   "n_distinct_tools": 3,
+   "questions": [],
+   "retries": 2,
+   "verification": null,
+   "expected_status": "error",
+   "passed": true,
+   "note": "сильно засвеченная страница"
+  },
+  {
+   "scenario": "error_3",
+   "input": "examples/error_corrupted.jpg",
+   "status": "error",
+   "message": "Файл повреждён или не является изображением: error_corrupted.jpg",
+   "export_path": null,
+   "log": "logs\\agent_20261201_014540_408_error_3.jsonl",
+   "n_steps": 3,
+   "tools_called": [],
+   "n_distinct_tools": 0,
+   "questions": [],
+   "retries": 0,
+   "verification": null,
+   "expected_status": "error",
+   "passed": true,
+   "note": "повреждённый файл: ошибка чтения"
+  },
+  {
+   "scenario": "error_4",
+   "input": "examples/error_wrong_format.txt",
+   "status": "error",
+   "message": "неподдерживаемый формат .txt (допустимы: .jpg, .jpeg, .png, .bmp, .tif, .tiff, .pdf)",
+   "export_path": null,
+   "log": "logs\\agent_20261201_014540_413_error_4.jsonl",
+   "n_steps": 3,
+   "tools_called": [],
+   "n_distinct_tools": 0,
+   "questions": [],
+   "retries": 0,
+   "verification": null,
+   "expected_status": "error",
+   "passed": true,
+   "note": "неверный формат: отказ на анализе ввода"
+  }
+ ]
+}

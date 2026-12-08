@@ -1,0 +1,199 @@
+{
+ "meta": {
+  "created": "2026-12-01T01:13:01",
+  "seed": 42,
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "python": "3.11.6",
+  "torch": "2.12.0.dev20260408+cu128",
+  "n_notebooks": 500,
+  "n_kohtd": 2000,
+  "decode_params": {
+   "method": "beam",
+   "beam_width": 10,
+   "nbest": 5,
+   "lm_alpha": 0.5,
+   "lm_beta": 1.0
+  },
+  "trocr_model": "cyrillic-trocr/trocr-handwritten-cyrillic"
+ },
+ "variants": {
+  "crnn_greedy": {
+   "version": "CRNN epoch=6 val_cer=0.0679 decode=greedy",
+   "params": 13221429,
+   "size_mb": 52.9,
+   "checkpoint": "models\\crnn_best.pt",
+   "checkpoint_meta": {
+    "epoch": 6,
+    "val_cer": 0.06785982854564596,
+    "val_wer": 0.28680966708725614,
+    "date": "2026-12-01T01:07:53",
+    "arch": "CRNN(VGG-BN + 2xBiLSTM) + CTC"
+   },
+   "test": {
+    "n": 100,
+    "cer": 0.0693,
+    "wer": 0.3558,
+    "cer_with_kazakh_letters": 0.0614,
+    "n_with_kazakh_letters": 69,
+    "exact_match": 0.65,
+    "latency_ms_mean": 7.13,
+    "latency_ms_p95": 24.44,
+    "wall_time_s": 0.71
+   },
+   "test_kohtd": {
+    "n": 2000,
+    "cer": 0.0842,
+    "wer": 0.363,
+    "cer_with_kazakh_letters": 0.0789,
+    "n_with_kazakh_letters": 1211,
+    "exact_match": 0.657,
+    "latency_ms_mean": 3.4,
+    "latency_ms_p95": 4.62,
+    "wall_time_s": 6.81
+   },
+   "test_notebooks": {
+    "n": 500,
+    "cer": 0.1798,
+    "wer": 0.5397,
+    "cer_with_kazakh_letters": 0.0476,
+    "n_with_kazakh_letters": 2,
+    "exact_match": 0.188,
+    "latency_ms_mean": 6.67,
+    "latency_ms_p95": 8.33,
+    "wall_time_s": 3.34
+   }
+  },
+  "crnn_beam": {
+   "version": "CRNN epoch=6 val_cer=0.0679 decode=beam",
+   "params": 13221429,
+   "size_mb": 52.9,
+   "checkpoint": "models\\crnn_best.pt",
+   "checkpoint_meta": {
+    "epoch": 6,
+    "val_cer": 0.06785982854564596,
+    "val_wer": 0.28680966708725614,
+    "date": "2026-12-01T01:07:53",
+    "arch": "CRNN(VGG-BN + 2xBiLSTM) + CTC"
+   },
+   "test": {
+    "n": 100,
+    "cer": 0.068,
+    "wer": 0.3365,
+    "cer_with_kazakh_letters": 0.0633,
+    "n_with_kazakh_letters": 69,
+    "exact_match": 0.67,
+    "latency_ms_mean": 6.03,
+    "latency_ms_p95": 6.2,
+    "wall_time_s": 0.6
+   },
+   "test_kohtd": {
+    "n": 2000,
+    "cer": 0.0819,
+    "wer": 0.3551,
+    "cer_with_kazakh_letters": 0.0768,
+    "n_with_kazakh_letters": 1211,
+    "exact_match": 0.6655,
+    "latency_ms_mean": 5.81,
+    "latency_ms_p95": 7.67,
+    "wall_time_s": 11.62
+   },
+   "test_notebooks": {
+    "n": 500,
+    "cer": 0.1782,
+    "wer": 0.5388,
+    "cer_with_kazakh_letters": 0.0476,
+    "n_with_kazakh_letters": 2,
+    "exact_match": 0.196,
+    "latency_ms_mean": 16.87,
+    "latency_ms_p95": 19.87,
+    "wall_time_s": 8.44
+   }
+  },
+  "crnn_beam_lm": {
+   "version": "CRNN epoch=6 val_cer=0.0679 decode=beam+lm",
+   "params": 13221429,
+   "size_mb": 52.9,
+   "checkpoint": "models\\crnn_best.pt",
+   "checkpoint_meta": {
+    "epoch": 6,
+    "val_cer": 0.06785982854564596,
+    "val_wer": 0.28680966708725614,
+    "date": "2026-12-01T01:07:53",
+    "arch": "CRNN(VGG-BN + 2xBiLSTM) + CTC"
+   },
+   "test": {
+    "n": 100,
+    "cer": 0.0416,
+    "wer": 0.2404,
+    "cer_with_kazakh_letters": 0.0384,
+    "n_with_kazakh_letters": 69,
+    "exact_match": 0.78,
+    "latency_ms_mean": 6.5,
+    "latency_ms_p95": 7.15,
+    "wall_time_s": 0.65
+   },
+   "test_kohtd": {
+    "n": 2000,
+    "cer": 0.0631,
+    "wer": 0.2781,
+    "cer_with_kazakh_letters": 0.0568,
+    "n_with_kazakh_letters": 1211,
+    "exact_match": 0.742,
+    "latency_ms_mean": 6.58,
+    "latency_ms_p95": 8.64,
+    "wall_time_s": 13.17
+   },
+   "test_notebooks": {
+    "n": 500,
+    "cer": 0.1792,
+    "wer": 0.5217,
+    "cer_with_kazakh_letters": 0.0476,
+    "n_with_kazakh_letters": 2,
+    "exact_match": 0.2,
+    "latency_ms_mean": 20.16,
+    "latency_ms_p95": 24.54,
+    "wall_time_s": 10.08
+   }
+  },
+  "trocr": {
+   "version": "TrOCR cyrillic-trocr/trocr-handwritten-cyrillic beams=5",
+   "params": 333921792,
+   "size_mb": 1335.7,
+   "test": {
+    "n": 100,
+    "cer": 0.3689,
+    "wer": 1.0,
+    "cer_with_kazakh_letters": 0.4146,
+    "n_with_kazakh_letters": 69,
+    "exact_match": 0.06,
+    "latency_ms_mean": 240.13,
+    "latency_ms_p95": 280.56,
+    "wall_time_s": 24.01
+   },
+   "test_kohtd": {
+    "n": 2000,
+    "cer": 0.3736,
+    "wer": 0.9347,
+    "cer_with_kazakh_letters": 0.426,
+    "n_with_kazakh_letters": 1211,
+    "exact_match": 0.115,
+    "latency_ms_mean": 265.23,
+    "latency_ms_p95": 358.85,
+    "wall_time_s": 530.47
+   },
+   "test_notebooks": {
+    "n": 500,
+    "cer": 0.2384,
+    "wer": 0.604,
+    "cer_with_kazakh_letters": 0.0714,
+    "n_with_kazakh_letters": 2,
+    "exact_match": 0.116,
+    "latency_ms_mean": 1187.66,
+    "latency_ms_p95": 1442.87,
+    "wall_time_s": 593.83
+   }
+  }
+ }
+}

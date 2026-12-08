@@ -1,0 +1,2 @@
+ошибок: 11, типов: 7 ['case', 'char_drop', 'correction', 'kazakh_letter', 'name', 'other', 'segmentation']
+распределение ошибок на тесте по типам: {'other': 14, 'char_drop': 1, 'case': 4, 'kazakh_letter': 1, 'name': 2}

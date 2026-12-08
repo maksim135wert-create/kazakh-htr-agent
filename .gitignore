@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/processed/
+models/*.pt
+models/*.pkl
+models/*.bin
+models/hf_cache/
+logs/*.jsonl
+out/*
+!out/.gitkeep
+.pytest_cache/
+docs/uml/plantuml.jar
+data/splits/*.jsonl
+results/predictions/*kohtd*

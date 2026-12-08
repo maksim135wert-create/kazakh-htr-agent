@@ -1,0 +1,13 @@
+{
+  "name": "error",
+  "description": "Пустая страница / повреждённый файл / неверный формат → агент анализирует ввод, пробует восстановиться (повтор предобработки с другими параметрами) → сообщает об ошибке, ничего не экспортирует.",
+  "cases": [
+    {"input": "examples/error_blank.png", "note": "пустая страница: повторы предобработки, затем ошибка"},
+    {"input": "examples/error_overexposed.png", "note": "сильно засвеченная страница"},
+    {"input": "examples/error_corrupted.jpg", "note": "повреждённый файл: ошибка чтения"},
+    {"input": "examples/error_wrong_format.txt", "note": "неверный формат: отказ на анализе ввода"}
+  ],
+  "export_format": "docx",
+  "user": "accept_proposed",
+  "expected_status": "error"
+}

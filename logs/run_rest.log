@@ -1,0 +1,28 @@
+== eval_correction Tue Dec  1 01:33:41     2026
+exit 0
+llm        CER 0.0430 WER 0.2596 правок 0 исправлено 0 новых ошибок 0 (138.41 с)
+ngram+llm  CER 0.0458 WER 0.2692 правок 12 исправлено 2 новых ошибок 3 (183.45 с)
+-> C:\Users\prost\OneDrive\Desktop\Модели и методы ИС\kazakh-htr-agent\results\correction.json
+== eval_agent Tue Dec  1 01:39:08     2026
+exit 0
+[error] error_corrupted.jpg: error — Файл повреждён или не является изображением: error_corrupted.jpg
+[error] error_wrong_format.txt: error — неподдерживаемый формат .txt (допустимы: .jpg, .jpeg, .png, .bmp, .tif, .tiff, .pdf)
+{'accept_proposed': 0.9167, 'oracle': 0.9167} -> C:\Users\prost\OneDrive\Desktop\Модели и методы ИС\kazakh-htr-agent\results\agent_eval.json
+== error_analysis Tue Dec  1 01:44:48     2026
+exit 0
+ошибок: 11, типов: 7 ['case', 'char_drop', 'correction', 'kazakh_letter', 'name', 'other', 'segmentation']
+распределение ошибок на тесте по типам: {'other': 14, 'char_drop': 1, 'case': 4, 'kazakh_letter': 1, 'name': 2}
+== scenarios Tue Dec  1 01:44:49     2026
+exit 0
+   журнал: logs\agent_20261201_014540_413_error_4.jsonl
+
+сценариев пройдено: 6/6 -> C:\Users\prost\OneDrive\Desktop\Модели и методы ИС\kazakh-htr-agent\results\scenarios.json
+== tables Tue Dec  1 01:45:41     2026
+exit 1
+    (ROOT / "models/README.md").write_text("
+                                           ^
+SyntaxError: unterminated string literal (detected at line 266)
+== pytest Tue Dec  1 01:45:41     2026
+.......................                                                  [100%]
+23 passed in 3.01s
+== DONE Tue Dec  1 01:45:46     2026

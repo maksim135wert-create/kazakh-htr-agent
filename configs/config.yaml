@@ -1,0 +1,121 @@
+# Единый конфиг проекта. Все пути — относительно корня проекта.
+seed: 42
+device: auto            # auto | cpu | cuda
+
+paths:
+  data_raw: data/raw
+  data_processed: data/processed
+  splits: data/splits
+  test_dir: data/test
+  fonts: data/raw/fonts
+  models: models
+  logs: logs
+  results: results
+  out: out
+  alphabet: configs/alphabet.txt
+
+data:
+  line_height: 64               # высота строки после нормализации, px
+  max_line_width: 1024          # ширина после паддинга, px
+  val_fraction: 0.1
+  sources:
+    school_notebooks_ru:        # реальная кириллическая рукопись, страницы + полигоны, MIT
+      repo: ai-forever/school_notebooks_RU
+      max_pages_train: 400
+      max_pages_test: 150
+    ocrbench_kk:                # реальная казахская рукопись, 100 слов, Apache-2.0 — ТОЛЬКО тест
+      repo: issai/OCRBench-Kazakh
+    synthetic_kk:               # собственная синтетика: kk-Википедия + рукописные OFL-шрифты
+      wiki_repo: wikimedia/wikipedia
+      wiki_config: 20231101.kk
+      n_lines: 60000
+      corpus_mb: 15
+
+preprocess:
+  sauvola: auto                 # always | never | auto
+  sauvola_window: 25
+  sauvola_k: 0.2
+  auto_contrast_threshold: 0.20 # контраст (p50-p1)/255 ниже — включаем Сауволу
+  auto_unevenness_threshold: 0.10
+  auto_dark_threshold: 0.60     # средняя яркость ниже — тёмный фон, включаем Сауволу
+  deskew: true
+  max_skew_deg: 15
+  denoise: true
+
+detect:
+  backend: doctr                # doctr (DBNet db_resnet50)
+  arch: db_resnet50
+  min_box_area: 50
+
+segment:
+  method: merge_boxes           # merge_boxes | projection
+  line_overlap: 0.5             # мин. вертикальное перекрытие для объединения боксов в строку
+  pad: 4
+
+recognize:
+  model: crnn                   # crnn | trocr
+  batch_size: 32
+  crnn:
+    checkpoint: models/crnn_best.pt
+    hidden: 256
+    lstm_layers: 2
+    dropout: 0.2
+  trocr:
+    name: cyrillic-trocr/trocr-handwritten-cyrillic  # выбрана по val CER, results/trocr_selection.json
+    candidates:                                # финальный выбор — по CER на val (этап 4)
+      - kazars24/trocr-base-handwritten-ru
+      - cyrillic-trocr/trocr-handwritten-cyrillic
+      - thekamilya/kazakh-trocr-fine-tuned
+    fallback_name: microsoft/trocr-small-handwritten
+    num_beams: 5
+    num_return_sequences: 5
+
+decode:
+  method: beam                  # greedy | beam
+  beam_width: 10
+  nbest: 5
+  lm_alpha: 0.5                 # вес символьной LM (shallow fusion)
+  lm_beta: 1.0                  # бонус за длину
+
+ngram:
+  order: 5
+  smoothing: kneser_ney         # kneser_ney | add_k
+  add_k: 0.01
+  model_path: models/char_ngram.pkl
+  vocab_path: models/kk_vocab.json
+  suggest_k: 5
+  max_edit_distance: 2
+
+llm:
+  enabled: true
+  backend: transformers         # transformers | ollama
+  model: Qwen/Qwen3-1.7B        # или Qwen/Qwen3-0.6B для слабых машин
+  ollama_model: qwen3:1.7b
+  ollama_url: http://localhost:11434
+  max_new_tokens: 256
+  temperature: 0.0
+  context_lines: 1              # сколько соседних строк сверху/снизу подаётся как контекст
+  max_change_ratio: 0.3         # правка, меняющая >30 % символов строки, отклоняется (защита от галлюцинаций)
+
+confidence:
+  threshold: 0.80
+  flag_numbers: true
+  flag_names: true
+  flag_disagreement: true
+
+export:
+  formats: [txt, docx, json]
+  out_dir: out
+
+agent:
+  max_retries: 2
+  min_lines: 1
+  max_oov_ratio: 0.15           # доля символов вне алфавита
+  min_mean_confidence: 0.5
+  planner: rules                # rules | llm (LLM-планировщик с fallback на правила)
+  allowed_inputs: [.jpg, .jpeg, .png, .bmp, .tif, .tiff, .pdf]
+  max_file_mb: 25
+
+eval:
+  page_cer_threshold: 0.25      # задача агента успешна, если CER страницы ниже порога
+  n_error_examples: 5

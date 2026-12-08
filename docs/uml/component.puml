@@ -1,0 +1,93 @@
+@startuml component
+title Рис. 2. Диаграмма компонентов системы
+skinparam componentStyle uml2
+skinparam component {
+  BackgroundColor #F5F8FF
+  BorderColor #3A5A99
+}
+skinparam database {
+  BackgroundColor #FFF8E8
+}
+
+package "Интерфейс (app/)" {
+  [StreamlitApp\nstreamlit_app.py] as UI
+  [CLI\ncli.py] as CLI
+}
+
+package "ИИ-агент (src/agent/)" {
+  [DocumentAgent] as AG
+  [Policy\npolicy.py] as POL
+  [ToolRegistry] as REG
+  [AgentLogger] as LOG
+  interface "Tool" as ITool
+}
+
+package "Инструменты (src/agent/tools.py)" {
+  [preprocess_page] as T1
+  [detect_text_regions] as T2
+  [segment_lines] as T3
+  [recognize_lines] as T4
+  [suggest_corrections] as T5
+  [request_user_confirmation] as T6
+  [export_document] as T7
+  [verify_result] as T8
+}
+
+package "Модели и методы (src/pipeline/)" {
+  [Sauvola + deskew\npreprocess.py] as M0
+  [DBNet\ndetect.py (doctr db_resnet50)] as M1
+  [LineSegmenter\nsegment_lines.py] as M1b
+  [CRNNRecognizer\nCRNN + CTC] as M2
+  [TrOCRRecognizer] as M3
+  [CTCDecoder\nbeam search] as M4
+  [NgramLM\nсимвольные n-граммы] as M5
+  [LLMCorrector\nQwen3] as M6
+  [ConfidenceFilter\nconfidence.py] as M7
+  [Exporter\nTXT / DOCX / JSON] as M8
+}
+
+database "data/" as D_DATA
+database "models/\n(crnn_best.pt, char_ngram.pkl)" as D_MODELS
+database "logs/\n(agent_*.jsonl)" as D_LOGS
+database "out/\n(экспорт)" as D_OUT
+cloud "Hugging Face Hub\n(DBNet, TrOCR, Qwen3)" as HF
+
+UI --> AG : run(page, settings)
+CLI --> AG : run(page, settings)
+AG --> POL : next_action(state)
+AG --> REG : call(tool_name, input)
+AG --> LOG : log(step)
+REG -- ITool
+ITool <|.. T1
+ITool <|.. T2
+ITool <|.. T3
+ITool <|.. T4
+ITool <|.. T5
+ITool <|.. T6
+ITool <|.. T7
+ITool <|.. T8
+
+T1 --> M0
+T2 --> M1
+T3 --> M1b
+T4 --> M2
+T4 --> M3
+M2 --> M4
+M4 ..> M5 : shallow fusion
+T5 --> M5
+T5 --> M6
+T5 --> M7
+T6 ..> UI : вопрос пользователю
+T7 --> M8
+
+M2 ..> D_MODELS
+M5 ..> D_MODELS
+M1 ..> HF
+M3 ..> HF
+M6 ..> HF
+LOG ..> D_LOGS
+M8 ..> D_OUT
+T8 ..> D_OUT : чтение экспорта
+UI ..> D_LOGS : вкладка «Журнал агента»
+D_DATA ..> M5 : корпус kk
+@enduml

@@ -1,0 +1,20 @@
+[success] success (ожидалось success) — все проверки verify_result пройдены
+   шагов: 12, инструменты: ['detect_text_regions', 'export_document', 'preprocess_page', 'recognize_lines', 'request_user_confirmation', 'segment_lines', 'suggest_corrections', 'verify_result'], вопросы: ['doubtful_words'], повторы: 0, экспорт: C:\Users\prost\OneDrive\Desktop\Модели и методы ИС\kazakh-htr-agent\out\scenarios\kk_page_08.docx
+   журнал: logs\agent_20261201_014451_567_success.jsonl
+[clarification] success (ожидалось success) — все проверки verify_result пройдены
+   шагов: 13, инструменты: ['detect_text_regions', 'export_document', 'preprocess_page', 'recognize_lines', 'request_user_confirmation', 'segment_lines', 'suggest_corrections', 'verify_result'], вопросы: ['doubtful_words', 'export_format'], повторы: 0, экспорт: C:\Users\prost\OneDrive\Desktop\Модели и методы ИС\kazakh-htr-agent\out\scenarios\kk_page_01.json
+   журнал: logs\agent_20261201_014526_734_clarification.jsonl
+[error_1] error (ожидалось error) — текст на странице не найден после всех попыток — экспорт не выполняется
+   шагов: 12, инструменты: ['detect_text_regions', 'preprocess_page', 'segment_lines'], вопросы: [], повторы: 2, экспорт: None
+   журнал: logs\agent_20261201_014537_737_error_1.jsonl
+[error_2] error (ожидалось error) — текст на странице не найден после всех попыток — экспорт не выполняется
+   шагов: 12, инструменты: ['detect_text_regions', 'preprocess_page', 'segment_lines'], вопросы: [], повторы: 2, экспорт: None
+   журнал: logs\agent_20261201_014539_056_error_2.jsonl
+[error_3] error (ожидалось error) — Файл повреждён или не является изображением: error_corrupted.jpg
+   шагов: 3, инструменты: [], вопросы: [], повторы: 0, экспорт: None
+   журнал: logs\agent_20261201_014540_408_error_3.jsonl
+[error_4] error (ожидалось error) — неподдерживаемый формат .txt (допустимы: .jpg, .jpeg, .png, .bmp, .tif, .tiff, .pdf)
+   шагов: 3, инструменты: [], вопросы: [], повторы: 0, экспорт: None
+   журнал: logs\agent_20261201_014540_413_error_4.jsonl
+
+сценариев пройдено: 6/6 -> C:\Users\prost\OneDrive\Desktop\Модели и методы ИС\kazakh-htr-agent\results\scenarios.json
